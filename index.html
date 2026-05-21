@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Недвижимость Пхукет | Destate Group — Доход 10% в год</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0C1117;
+  --ink2:#1C2431;
+  --gold:#C6973F;
+  --gold2:#E8C97A;
+  --cream:#FAF7F2;
+  --white:#FFFFFF;
+  --gray:#6B7280;
+  --light:#F0EDE8;
+  --red:#D94F3D;
+  --teal:#1A6B8A;
+  --radius:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--white);font-size:15px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%;object-fit:cover}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:rgba(12,17,23,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(198,151,63,0.2)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);letter-spacing:1px}
+.nav-logo span{color:rgba(255,255,255,0.55);font-weight:400;font-size:18px}
+.nav-actions{display:flex;align-items:center;gap:16px}
+.nav-phone{color:rgba(255,255,255,0.85);font-size:14px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:6px}
+.nav-phone:hover{color:var(--gold)}
+.nav-btn{background:var(--gold);color:var(--ink);border:none;border-radius:var(--radius);padding:9px 22px;font-family:'Inter',sans-serif;font-weight:600;font-size:13px;cursor:pointer;letter-spacing:.4px;transition:.2s}
+.nav-btn:hover{background:var(--gold2)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:grid;grid-template-columns:1fr 440px;align-items:center;gap:0;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(0.38)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(12,17,23,0.95) 40%,rgba(12,17,23,0.5) 100%);z-index:1}
+.hero-left{position:relative;z-index:2;padding:140px 56px 80px 64px}
+.hero-right{position:relative;z-index:2;padding:120px 48px 80px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(198,151,63,0.15);border:1px solid rgba(198,151,63,0.35);border-radius:2px;padding:5px 14px;color:var(--gold);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+.live-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5.5vw,68px);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-desc{color:rgba(255,255,255,0.68);font-size:16px;font-weight:300;max-width:500px;margin-bottom:32px;line-height:1.75}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.pill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 16px;font-size:13px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:6px}
+.pill strong{color:var(--gold2)}
+.hero-social{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.45);font-size:12px;margin-top:28px}
+.avatars{display:flex}
+.av{width:30px;height:30px;border-radius:50%;background:rgba(198,151,63,0.4);border:2px solid rgba(12,17,23,0.8);margin-left:-7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--white)}
+.av:first-child{margin-left:0}
+
+/* LEAD FORM */
+.lead-form{background:var(--white);border-radius:10px;padding:32px 28px;box-shadow:0 40px 100px rgba(0,0,0,0.5);position:relative}
+.form-urgent{background:var(--red);color:var(--white);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:3px;display:inline-block;margin-bottom:18px}
+.lead-form h3{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.25}
+.lead-form p{font-size:13px;color:var(--gray);margin-bottom:22px}
+.fgroup{margin-bottom:12px}
+.fgroup label{display:block;font-size:11px;font-weight:600;color:var(--ink);margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase}
+.fgroup input,.fgroup select{width:100%;padding:11px 14px;border:1.5px solid #E5E7EB;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);transition:.2s;appearance:none;background:var(--white)}
+.fgroup input:focus,.fgroup select:focus{outline:none;border-color:var(--gold)}
+.fgroup select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%236B7280'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fsub{width:100%;padding:15px;background:var(--gold);color:var(--ink);border:none;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.8px;margin-top:6px;transition:.2s;position:relative;overflow:hidden}
+.fsub:hover{background:var(--gold2);transform:translateY(-1px)}
+.fsub.sent{background:#2E7D32;color:white;cursor:default}
+.fsafe{display:flex;align-items:center;gap:6px;margin-top:12px;color:var(--gray);font-size:11px;justify-content:center}
+.fcount{background:var(--cream);border-radius:var(--radius);padding:10px 14px;font-size:12px;color:var(--gray);text-align:center;margin-top:12px;border:1px solid var(--light)}
+.fcount strong{color:var(--red)}
+
+/* TICKER */
+.ticker{background:var(--ink2);padding:12px 0;overflow:hidden;border-bottom:2px solid var(--gold)}
+.ticker-inner{display:flex;gap:0;animation:scroll 30s linear infinite;white-space:nowrap}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tick-item{display:inline-flex;align-items:center;gap:8px;padding:0 32px;color:rgba(255,255,255,0.7);font-size:13px;font-weight:500}
+.tick-item strong{color:var(--gold)}
+.tick-sep{color:var(--gold);opacity:.4;font-size:18px}
+
+/* SOCIAL COUNTER */
+.soc-bar{background:var(--cream);padding:28px 64px;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:24px;border-bottom:1px solid var(--light)}
+.soc-item{text-align:center}
+.soc-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;color:var(--ink);line-height:1;display:block}
+.soc-label{font-size:12px;color:var(--gray);letter-spacing:.5px;margin-top:4px;text-transform:uppercase}
+.soc-divider{width:1px;height:50px;background:var(--light)}
+
+/* SECTION */
+.sec{padding:80px 64px}
+.sec-alt{background:var(--cream)}
+.sec-dark{background:var(--ink);color:var(--white)}
+.sec-dark .sec-label{color:var(--gold2)}
+.sec-dark .sec-title{color:var(--white)}
+.sec-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.8vw,48px);font-weight:700;line-height:1.15;margin-bottom:14px;color:var(--ink)}
+.sec-sub{font-size:15px;color:var(--gray);max-width:620px;line-height:1.75}
+.sec-header{margin-bottom:52px}
+
+/* PHOTO GRID — Phuket lifestyle */
+.photo-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:260px 220px;gap:8px;margin-bottom:56px}
+.pg-item{overflow:hidden;border-radius:var(--radius);position:relative}
+.pg-item.tall{grid-row:1/3}
+.pg-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pg-item:hover img{transform:scale(1.04)}
+.pg-caption{position:absolute;bottom:0;left:0;right:0;padding:12px 14px;background:linear-gradient(transparent,rgba(12,17,23,0.8));color:rgba(255,255,255,0.85);font-size:12px;font-weight:500}
+
+/* WHY NOW GRID */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{background:var(--white);border-radius:8px;padding:28px 24px;border:1px solid #EAE7E1;transition:.25s}
+.why-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.07)}
+.why-icon{font-size:28px;margin-bottom:16px}
+.why-card h4{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.why-card p{font-size:13px;color:var(--gray);line-height:1.7}
+.why-card p strong{color:var(--gold)}
+.why-card .tag{display:inline-block;background:rgba(198,151,63,0.12);color:var(--gold);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:12px;letter-spacing:.5px}
+
+/* OFFERS */
+.offers-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ocard{background:var(--white);border-radius:8px;overflow:hidden;border:1.5px solid #EAE7E1;transition:.25s;position:relative}
+.ocard:hover{transform:translateY(-4px);box-shadow:0 24px 56px rgba(0,0,0,0.1)}
+.ocard.featured{border-color:var(--gold);border-width:2px}
+.ocard-img{height:210px;position:relative;overflow:hidden}
+.ocard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ocard:hover .ocard-img img{transform:scale(1.05)}
+.obadge{position:absolute;top:14px;left:14px;padding:4px 12px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;z-index:2}
+.obadge.red{background:var(--red);color:#fff}
+.obadge.gold{background:var(--gold);color:var(--ink)}
+.obadge.dark{background:var(--ink);color:#fff}
+.ocard-body{padding:22px 22px 26px}
+.oprice{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.oprice span{font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:var(--gray);margin-left:5px}
+.otitle{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:14px}
+.ofeat{list-style:none;margin-bottom:20px}
+.ofeat li{font-size:13px;color:var(--gray);padding:3.5px 0;display:flex;align-items:flex-start;gap:8px}
+.ofeat li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;margin-top:1px}
+.octa{width:100%;padding:12px;border:1.5px solid var(--ink);border-radius:var(--radius);background:transparent;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:.2s;letter-spacing:.3px}
+.octa:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.ocard.featured .octa{background:var(--gold);border-color:var(--gold)}
+.ocard.featured .octa:hover{background:var(--gold2)}
+
+/* PROOF — lifestyle photos */
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.proof-photo{border-radius:8px;overflow:hidden;height:280px}
+.proof-photo img{width:100%;height:100%;object-fit:cover}
+.proof-quote{background:var(--ink2);border-radius:8px;padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+.proof-quote blockquote{font-family:'Cormorant Garamond',serif;font-size:20px;color:rgba(255,255,255,0.9);line-height:1.55;font-style:italic}
+.proof-quote blockquote::before{content:'"';font-size:48px;color:var(--gold);line-height:1;display:block;margin-bottom:-8px}
+.proof-author{margin-top:20px}
+.proof-author strong{font-size:13px;font-weight:600;color:var(--white);display:block}
+.proof-author span{font-size:12px;color:rgba(255,255,255,0.45)}
+.stars{color:var(--gold);font-size:14px;margin-bottom:8px}
+
+/* TRUST COLS */
+.trust-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.trust-list{list-style:none}
+.trust-list li{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.trust-list li:last-child{border:none}
+.tnum{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:rgba(198,151,63,0.25);line-height:1;flex-shrink:0;width:48px}
+.tcontent h4{font-size:15px;font-weight:600;color:var(--white);margin-bottom:4px}
+.tcontent p{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6}
+.trust-img-stack{position:relative;height:480px}
+.timg-main{border-radius:8px;overflow:hidden;height:320px;position:absolute;top:0;right:0;width:90%}
+.timg-main img{width:100%;height:100%;object-fit:cover}
+.timg-sub{border-radius:8px;overflow:hidden;height:200px;position:absolute;bottom:0;left:0;width:62%;box-shadow:0 16px 40px rgba(0,0,0,0.5);border:3px solid rgba(198,151,63,0.3)}
+.timg-sub img{width:100%;height:100%;object-fit:cover}
+.timg-badge{position:absolute;top:16px;left:16px;background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;padding:6px 14px;border-radius:3px;letter-spacing:1px;text-transform:uppercase}
+
+/* STEPS */
+.steps-row{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:48px}
+.steps-row::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1.5px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.step{text-align:center;padding:0 10px;position:relative}
+.snum{width:56px;height:56px;background:var(--ink);border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--gold);margin:0 auto 20px;position:relative;z-index:2}
+.stitle{font-size:13px;font-weight:600;color:var(--white);margin-bottom:6px}
+.sdesc{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rcard{background:var(--white);border-radius:8px;padding:26px;border:1px solid #EAE7E1}
+.rstars{color:var(--gold);font-size:14px;margin-bottom:12px}
+.rtext{font-size:14px;color:var(--ink);line-height:1.7;margin-bottom:20px;font-style:italic}
+.rauthor{display:flex;align-items:center;gap:12px}
+.rav{width:42px;height:42px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--gold);flex-shrink:0}
+.rname{font-size:14px;font-weight:600;color:var(--ink)}
+.rmeta{font-size:12px;color:var(--gray)}
+.rresult{display:inline-flex;align-items:center;gap:5px;background:rgba(46,125,50,0.1);color:#2E7D32;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:10px}
+
+/* FAQ */
+.faq-wrap{max-width:780px;margin:0 auto}
+.faq-item{border-bottom:1px solid #EAE7E1;padding:22px 0}
+.faq-q{font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none}
+.faq-ico{width:22px;height:22px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold);font-size:14px;transition:transform .3s}
+.faq-item.open .faq-ico{transform:rotate(45deg)}
+.faq-a{font-size:13px;color:var(--gray);line-height:1.8;margin-top:14px;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* COUNTDOWN */
+.countdown-wrap{background:rgba(198,151,63,0.1);border:1px solid rgba(198,151,63,0.25);border-radius:8px;padding:20px 24px;margin-bottom:28px;text-align:center}
+.cdlabel{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
+.cd-digits{display:flex;justify-content:center;gap:12px}
+.cd-unit{text-align:center}
+.cd-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--ink);line-height:1;display:block;min-width:40px}
+.cd-lbl{font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1px}
+.cd-sep{font-size:28px;color:var(--gold);line-height:1.1;align-self:flex-start}
+
+/* FINAL CTA */
+.final{background:var(--ink);padding:100px 64px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:'';position:absolute;bottom:-200px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(198,151,63,0.07) 0%,transparent 65%)}
+.final h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.5vw,58px);font-weight:700;color:var(--white);margin-bottom:16px;position:relative}
+.final h2 em{font-style:italic;color:var(--gold)}
+.final p{color:rgba(255,255,255,0.55);font-size:16px;margin-bottom:44px;position:relative}
+.cta-pair{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-g{background:var(--gold);color:var(--ink);padding:17px 38px;border:none;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.5px;text-transform:uppercase;transition:.2s;display:flex;align-items:center;gap:8px;text-decoration:none}
+.btn-g:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--white);padding:17px 38px;border:1.5px solid rgba(198,151,63,0.45);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:8px;text-decoration:none}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+
+/* FOOTER */
+footer{background:#07090E;padding:36px 64px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--gold)}
+.flogo span{color:rgba(255,255,255,0.4);font-weight:400}
+.fmeta{font-size:11px;color:rgba(255,255,255,0.25);margin-top:4px}
+.fright a{color:var(--gold);text-decoration:none;font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+.fright span{color:rgba(255,255,255,0.35);font-size:12px}
+
+/* WHATSAPP */
+.wa{position:fixed;bottom:26px;right:26px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,0.45);text-decoration:none;animation:wapulse 3s ease-in-out infinite 3s}
+.wa:hover{transform:scale(1.1)}
+@keyframes wapulse{0%,70%,100%{transform:scale(1)}35%{transform:scale(1.08)}}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+/* FADE IN */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.reveal.on{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding-bottom:0}
+  .hero-left{padding:120px 24px 32px}
+  .hero-right{padding:0 24px 60px}
+  .nav{padding:12px 20px}
+  .sec{padding:60px 24px}
+  .why-grid,.offers-wrap,.reviews-grid{grid-template-columns:1fr}
+  .trust-cols,.proof-grid{grid-template-columns:1fr}
+  .trust-img-stack{height:280px}
+  .steps-row{grid-template-columns:1fr;gap:20px}
+  .steps-row::before{display:none}
+  .photo-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .pg-item.tall{grid-row:auto}
+  .soc-bar{padding:24px}
+  .soc-divider{display:none}
+  .final{padding:60px 24px}
+  footer{padding:28px 24px;flex-direction:column;text-align:center}
+  .fright{text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .cd-digits{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Destate <span>Group</span></div>
+  <div class="nav-actions">
+    <a class="nav-phone" href="tel:+66996209790">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C6973F" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +66 99 620 9790
+    </a>
+    <button class="nav-btn" onclick="scrollForm()">Получить каталог</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1600&q=80&auto=format&fit=crop" alt="Пхукет закат пляж" loading="eager">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-left">
+    <div class="eyebrow"><span class="live-dot"></span> Пхукет · Таиланд · Инвестиции</div>
+    <h1>Недвижимость в раю.<br><em>Доход 10% годовых</em><br>по контракту.</h1>
+    <p class="hero-desc">Кондо и виллы на Пхукете от <strong style="color:var(--gold2)">$120 000</strong> — с юридической чистотой, рассрочкой 0% и гарантированной доходностью. Русскоязычная команда на острове.</p>
+    <div class="hero-pills">
+      <div class="pill">✓ Доход <strong>10% / год</strong></div>
+      <div class="pill">✓ Рассрочка <strong>0%</strong></div>
+      <div class="pill">✓ От <strong>$120 000</strong></div>
+      <div class="pill">✓ PRE-SALE</div>
+      <div class="pill">✓ Контракт 3 года</div>
+    </div>
+    <div class="hero-social">
+      <div class="avatars">
+        <div class="av">МА</div><div class="av">ДК</div><div class="av">ЕС</div><div class="av">АВ</div><div class="av">+</div>
+      </div>
+      <span>320+ русскоязычных клиентов уже купили</span>
+    </div>
+  </div>
+  <div class="hero-right" id="hero-form">
+    <div class="lead-form">
+      <!-- COUNTDOWN -->
+      <div class="countdown-wrap">
+        <div class="cdlabel">🔥 PRE-SALE цены истекают через</div>
+        <div class="cd-digits">
+          <div class="cd-unit"><span class="cd-num" id="cd-d">02</span><div class="cd-lbl">дней</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span class="cd-num" id="cd-h">14</span><div class="cd-lbl">часов</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span class="cd-num" id="cd-m">37</span><div class="cd-lbl">минут</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span class="cd-num" id="cd-s">22</span><div class="cd-lbl">секунд</div></div>
+        </div>
+      </div>
+      <div class="form-urgent">Осталось 23 из 80 объектов</div>
+      <h3>Получите каталог + консультацию</h3>
+      <p>Бесплатно и без давления — ответим за 15 минут</p>
+      <form id="mainForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="fgroup"><label>Имя</label><input type="text" placeholder="Александр" required></div>
+          <div class="fgroup"><label>WhatsApp</label><input type="tel" placeholder="+7 999 000 00 00" required></div>
+        </div>
+        <div class="fgroup"><label>Цель</label>
+          <select>
+            <option>💰 Инвестиция — хочу доход</option>
+            <option>🏠 Переезд / Релокация</option>
+            <option>🌴 Отдых + пассивный доход</option>
+            <option>📊 Изучаю рынок</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Бюджет</label>
+          <select>
+            <option>$120K – $200K (кондо)</option>
+            <option>$200K – $400K (вилла)</option>
+            <option>$400K – $700K (премиум)</option>
+            <option>$700K+ (люкс)</option>
+          </select>
+        </div>
+        <button type="submit" class="fsub" id="fsub">→ Получить каталог бесплатно</button>
+      </form>
+      <div class="fcount">Сейчас смотрят объекты: <strong>12 человек</strong> — действуйте быстро</div>
+      <div class="fsafe">🔒 Конфиденциально · Без спама</div>
+    </div>
+  </div>
+</section>
+
+<!-- RUNNING TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="tick-item"><strong>+60%</strong> рост продаж кондо на Пхукете в 2024</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item"><strong>126%</strong> рост стоимости вилл с 2022 года</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">Россияне — <strong>покупатель №1</strong> на Пхукете</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">Средняя доходность в Банг-Тао — <strong>10% годовых</strong></span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">Рынок вырос до <strong>$12.8 млрд</strong> в 2024 году</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">Иностранцы <strong>легально</strong> владеют кондо в freehold</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item"><strong>78%</strong> заполняемость в высокий сезон</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">700+ объектов в базе Destate Group</span>
+    <span class="tick-sep">·</span>
+    <!-- duplicate for infinite loop -->
+    <span class="tick-item"><strong>+60%</strong> рост продаж кондо на Пхукете в 2024</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item"><strong>126%</strong> рост стоимости вилл с 2022 года</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">Россияне — <strong>покупатель №1</strong> на Пхукете</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">Средняя доходность в Банг-Тао — <strong>10% годовых</strong></span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">Рынок вырос до <strong>$12.8 млрд</strong> в 2024 году</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">Иностранцы <strong>легально</strong> владеют кондо в freehold</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item"><strong>78%</strong> заполняемость в высокий сезон</span>
+    <span class="tick-sep">·</span>
+    <span class="tick-item">700+ объектов в базе Destate Group</span>
+    <span class="tick-sep">·</span>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF NUMBERS -->
+<div class="soc-bar">
+  <div class="soc-item"><span class="soc-num">320+</span><div class="soc-label">клиентов купили с нами</div></div>
+  <div class="soc-divider"></div>
+  <div class="soc-item"><span class="soc-num">$120K</span><div class="soc-label">минимальный вход</div></div>
+  <div class="soc-divider"></div>
+  <div class="soc-item"><span class="soc-num">10%</span><div class="soc-label">гарант. доходность / год</div></div>
+  <div class="soc-divider"></div>
+  <div class="soc-item"><span class="soc-num">700+</span><div class="soc-label">объектов в базе</div></div>
+  <div class="soc-divider"></div>
+  <div class="soc-item"><span class="soc-num">0%</span><div class="soc-label">рассрочка без процентов</div></div>
+</div>
+
+<!-- PHOTO GRID — Пхукет -->
+<section class="sec sec-alt">
+  <div class="sec-header reveal">
+    <div class="sec-label">Пхукет сегодня</div>
+    <h2 class="sec-title">Остров, где хочется жить<br>и зарабатывать одновременно</h2>
+    <p class="sec-sub">Международные школы, частные клиники, пляжи мирового класса. Пхукет — это не просто курорт, это полноценная жизнь.</p>
+  </div>
+  <div class="photo-grid reveal">
+    <div class="pg-item tall">
+      <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80&auto=format&fit=crop" alt="Пхукет пляж закат">
+      <div class="pg-caption">📍 Банг-Тао — лучший район для инвесторов</div>
+    </div>
+    <div class="pg-item">
+      <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=80&auto=format&fit=crop" alt="Вилла с бассейном">
+      <div class="pg-caption">🏊 Виллы с личным бассейном</div>
+    </div>
+    <div class="pg-item">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80&auto=format&fit=crop" alt="Luxury pool resort">
+      <div class="pg-caption">⭐ Премиум-объекты у воды</div>
+    </div>
+    <div class="pg-item">
+      <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=600&q=80&auto=format&fit=crop" alt="Тропический пляж Пхукет">
+      <div class="pg-caption">🌴 Андаманское море — 365 дней</div>
+    </div>
+    <div class="pg-item">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80&auto=format&fit=crop" alt="Отель luxury Пхукет">
+      <div class="pg-caption">🏖️ Развитая туристическая инфраструктура</div>
+    </div>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-icon">📈</div>
+      <h4>Рынок бьёт рекорды</h4>
+      <p>Продажи кондо выросли на <strong>60%</strong> в 2024 году. Виллы — на <strong>126% с 2022</strong> года. Это самый быстрорастущий рынок Юго-Восточной Азии.</p>
+      <span class="tag">Данные CBRE 2024</span>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <h4>Доходность выше депозита</h4>
+      <p>Арендная доходность в Банг-Тао и Лагуне — <strong>до 10% годовых</strong>. Средняя заполняемость в высокий сезон — <strong>78%</strong>.</p>
+      <span class="tag">Источник: Knight Frank</span>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <h4>Дефицит земли = рост цен</h4>
+      <p>Охранные зоны и рельеф <strong>ограничивают новую застройку</strong>. Земля у моря уже практически застроена — цены продолжат расти.</p>
+      <span class="tag">Ограниченное предложение</span>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🇷🇺</div>
+      <h4>Русские — покупатель №1</h4>
+      <p>Более <strong>50% кондо</strong> в Лагуна Пхукет продано российским покупателям. Сообщество растёт каждый год.</p>
+      <span class="tag">Laguna Phuket, 2025</span>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏫</div>
+      <h4>Инфраструктура для семьи</h4>
+      <p><strong>10+ международных школ</strong> с британской, американской, финской программой. Частные клиники международного уровня.</p>
+      <span class="tag">Для семей с детьми</span>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚖️</div>
+      <h4>Легальное владение</h4>
+      <p>Иностранцы <strong>полностью владеют кондо</strong> в формате freehold. Для вилл — leasehold 30+30 лет или тайская компания.</p>
+      <span class="tag">Юридически прозрачно</span>
+    </div>
+  </div>
+</section>
+
+<!-- ОБЪЕКТЫ -->
+<section class="sec">
+  <div class="sec-header reveal">
+    <div class="sec-label">Актуальные предложения</div>
+    <h2 class="sec-title">Выберите свой формат</h2>
+    <p class="sec-sub">Три сегмента — от стартового кондо до пентхауса у моря. Все с гарантированной доходностью.</p>
+  </div>
+  <div class="offers-wrap reveal">
+    <div class="ocard">
+      <div class="ocard-img">
+        <span class="obadge red">PRE-SALE</span>
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80&auto=format&fit=crop" alt="Кондо Пхукет">
+      </div>
+      <div class="ocard-body">
+        <div class="oprice">от $120 000<span>USD</span></div>
+        <div class="otitle">Кондо · Банг-Тао / Раваи</div>
+        <ul class="ofeat">
+          <li>Доход 10% в год — по контракту</li>
+          <li>Рассрочка 0% до сдачи объекта</li>
+          <li>Пешая доступность до пляжа</li>
+          <li>Управляющая компания включена</li>
+          <li>Freehold — полное владение</li>
+        </ul>
+        <button class="octa" onclick="scrollForm()">Узнать подробнее →</button>
+      </div>
+    </div>
+    <div class="ocard featured">
+      <div class="ocard-img">
+        <span class="obadge gold">ТОП ВЫБОР</span>
+        <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=700&q=80&auto=format&fit=crop" alt="Вилла Пхукет бассейн">
+      </div>
+      <div class="ocard-body">
+        <div class="oprice">от $280 000<span>USD</span></div>
+        <div class="otitle">Вилла с бассейном · Лагуна / Сурин</div>
+        <ul class="ofeat">
+          <li>Гарант. доход 10% / 3 года — договор</li>
+          <li>Freehold — полное право собственности</li>
+          <li>Собственный бассейн, сад, парковка</li>
+          <li>Топ-район · Экспат-инфраструктура</li>
+          <li>Рост стоимости +18% в 2024</li>
+        </ul>
+        <button class="octa" onclick="scrollForm()">Узнать подробнее →</button>
+      </div>
+    </div>
+    <div class="ocard">
+      <div class="ocard-img">
+        <span class="obadge dark">ЛЮКС</span>
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=700&q=80&auto=format&fit=crop" alt="Пентхаус вид на море">
+      </div>
+      <div class="ocard-body">
+        <div class="oprice">от $500 000<span>USD</span></div>
+        <div class="otitle">Пентхаус / Бифронтальная вилла</div>
+        <ul class="ofeat">
+          <li>Панорамный вид на Андаманское море</li>
+          <li>Приватный бассейн infinity + консьерж</li>
+          <li>Лучшие локации острова</li>
+          <li>Индивидуальный инвест-план</li>
+          <li>Помощь с структурированием актива</li>
+        </ul>
+        <button class="octa" onclick="scrollForm()">Узнать подробнее →</button>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:36px">
+    <p style="color:var(--gray);font-size:14px;margin-bottom:16px">Ещё <strong>700+ объектов</strong> в нашей базе — участки, апартаменты, инвест-пакеты</p>
+    <button class="btn-g" onclick="scrollForm()">Получить полный каталог →</button>
+  </div>
+</section>
+
+<!-- TRUST — ПОЧЕМУ МЫ + ФОТО -->
+<section class="sec sec-dark">
+  <div class="sec-header reveal">
+    <div class="sec-label">Почему Destate Group</div>
+    <h2 class="sec-title">Ваши интересы защищены<br>на каждом этапе</h2>
+  </div>
+  <div class="trust-cols reveal">
+    <ul class="trust-list">
+      <li>
+        <div class="tnum">01</div>
+        <div class="tcontent">
+          <h4>Эксклюзивные объекты по PRE-SALE ценам</h4>
+          <p>Прямые договоры с ведущими девелоперами. Объекты и цены, которых нет в открытом доступе.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tnum">02</div>
+        <div class="tcontent">
+          <h4>Юридическая чистота — 100% гарантия</h4>
+          <p>Проверяем каждый объект: документы, застройщик, история участка. Сопровождение до регистрации права.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tnum">03</div>
+        <div class="tcontent">
+          <h4>10% годовых — в контракте, не в рекламе</h4>
+          <p>Юридически обязывающий договор с управляющей компанией. Выплаты ежеквартально на ваш счёт.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tnum">04</div>
+        <div class="tcontent">
+          <h4>Рассрочка 0% — без банков и процентов</h4>
+          <p>Беспроцентная рассрочка от застройщика на весь период строительства. Никаких скрытых комиссий.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tnum">05</div>
+        <div class="tcontent">
+          <h4>Виза, школа, счёт — полный пакет</h4>
+          <p>Thailand Elite Visa, LTR Visa для инвесторов, международные школы, банковский счёт, страховка.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tnum">06</div>
+        <div class="tcontent">
+          <h4>Русскоязычная команда живёт на острове</h4>
+          <p>Реальные встречи, показы объектов лично или онлайн. Поддержка после покупки на русском языке.</p>
+        </div>
+      </li>
+    </ul>
+    <div class="trust-img-stack">
+      <div class="timg-main">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700&q=80&auto=format&fit=crop" alt="Luxury resort Phuket">
+      </div>
+      <div class="timg-badge">Банг-Тао · Пхукет</div>
+      <div class="timg-sub">
+        <img src="https://images.unsplash.com/photo-1498503182468-3b51cbb6cb24?w=500&q=80&auto=format&fit=crop" alt="Тропический пляж">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF + REVIEWS -->
+<section class="sec sec-alt">
+  <div class="sec-header reveal">
+    <div class="sec-label">Реальные отзывы</div>
+    <h2 class="sec-title">Что говорят те, кто уже купил</h2>
+    <p class="sec-sub">320+ русскоязычных клиентов выбрали Пхукет через Destate Group.</p>
+  </div>
+  <div class="proof-grid reveal" style="margin-bottom:40px">
+    <div class="proof-photo">
+      <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=700&q=80&auto=format&fit=crop" alt="Happy couple resort">
+    </div>
+    <div class="proof-quote">
+      <div>
+        <div class="stars">★★★★★</div>
+        <blockquote>Купили кондо в Банг-Тао удалённо. Деньги шли из России, команда всё организовала: нотариус, перевод, регистрация. Уже 14 месяцев получаем стабильный доход 10%. Это лучшая инвестиция в нашей жизни.</blockquote>
+      </div>
+      <div class="proof-author">
+        <strong>Михаил и Анна — Москва</strong>
+        <span>Кондо 52м² · Банг-Тао · $148 000</span>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="rcard">
+      <div class="rstars">★★★★★</div>
+      <p class="rtext">«Переехали с семьёй. Destate помогли с виллой, школой для дочери и открытием счёта. Живём в Раваи — не можем представить жизнь обратно в Питере.»</p>
+      <div class="rauthor">
+        <div class="rav">ЕС</div>
+        <div>
+          <div class="rname">Елена С.</div>
+          <div class="rmeta">СПб → Пхукет · Вилла</div>
+        </div>
+      </div>
+      <span class="rresult">✓ Переехала с семьёй в 2023</span>
+    </div>
+    <div class="rcard">
+      <div class="rstars">★★★★★</div>
+      <p class="rtext">«Инвестировал дистанционно. Показы по видеосвязи, подписал онлайн. Через год объект вырос на 18%. Профессиональная команда — никакой воды, только по делу.»</p>
+      <div class="rauthor">
+        <div class="rav">ДК</div>
+        <div>
+          <div class="rname">Дмитрий К.</div>
+          <div class="rmeta">Екатеринбург · Инвест-кондо $180K</div>
+        </div>
+      </div>
+      <span class="rresult">✓ Доходность 10% по контракту</span>
+    </div>
+    <div class="rcard">
+      <div class="rstars">★★★★★</div>
+      <p class="rtext">«Думали долго. Destate не давили, дали время, показали всё честно. В итоге взяли два объекта — один для жизни, один под аренду. Рекомендуем всем.»</p>
+      <div class="rauthor">
+        <div class="rav">АВ</div>
+        <div>
+          <div class="rname">Алексей В.</div>
+          <div class="rmeta">Казань · 2 объекта · $390K</div>
+        </div>
+      </div>
+      <span class="rresult">✓ 2 объекта · пассивный доход</span>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec sec-dark">
+  <div class="sec-header reveal" style="text-align:center">
+    <div class="sec-label">Как работает процесс</div>
+    <h2 class="sec-title">От заявки до ключей — 5 шагов</h2>
+    <p class="sec-sub" style="margin:0 auto;color:rgba(255,255,255,0.5)">Прозрачно, понятно, без лишних действий.</p>
+  </div>
+  <div class="steps-row reveal">
+    <div class="step">
+      <div class="snum">1</div>
+      <div class="stitle">Бесплатная консультация</div>
+      <div class="sdesc">Рассказываем о рынке, подбираем стратегию под ваши цели и бюджет</div>
+    </div>
+    <div class="step">
+      <div class="snum">2</div>
+      <div class="stitle">Подбор объектов</div>
+      <div class="sdesc">Показываем вживую или онлайн. Несколько вариантов под ваш запрос</div>
+    </div>
+    <div class="step">
+      <div class="snum">3</div>
+      <div class="stitle">Бронирование</div>
+      <div class="sdesc">Фиксируем цену и объект с минимальным депозитом</div>
+    </div>
+    <div class="step">
+      <div class="snum">4</div>
+      <div class="stitle">Сделка</div>
+      <div class="sdesc">Юридическая проверка, контракт, оформление права собственности</div>
+    </div>
+    <div class="step">
+      <div class="snum">5</div>
+      <div class="stitle">Получаете доход</div>
+      <div class="sdesc">УК берёт всё на себя. Вы получаете 10% ежеквартально</div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОСЛЕДНИЙ ВИД ПХУКЕТА -->
+<div style="height:320px;overflow:hidden;position:relative">
+  <img src="https://images.unsplash.com/photo-1546436836-07a91091f160?w=1600&q=80&auto=format&fit=crop" alt="Пхукет аэрофото" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.55)">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;color:white;margin-bottom:10px">Пхукет — 4-е место в мире<br>по темпам роста цен на недвижимость</p>
+    <p style="color:rgba(255,255,255,0.6);font-size:14px">Knight Frank Prime International Residential Index 2024</p>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="sec sec-alt">
+  <div class="sec-header reveal" style="text-align:center">
+    <div class="sec-label">Часто спрашивают</div>
+    <h2 class="sec-title">Ответы на главные вопросы</h2>
+  </div>
+  <div class="faq-wrap reveal">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Может ли иностранец легально владеть недвижимостью в Таиланде?<span class="faq-ico">+</span></div>
+      <div class="faq-a">Да. Иностранцы могут полностью владеть кондоминиумами в формате freehold (в пределах 49% квоты здания). Для вилл и земли — leasehold 30+30 лет или тайская компания. Наши юристы подберут оптимальный вариант под каждый объект. Все схемы легальны и проверены.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Как работает гарантированная доходность 10%?<span class="faq-ico">+</span></div>
+      <div class="faq-a">Это не маркетинговое обещание — это юридический контракт. Управляющая компания берёт объект в аренду на 3 года и выплачивает вам фиксированный доход 10% от стоимости объекта в год. Выплаты — ежеквартально на ваш банковский счёт, независимо от реальной заполняемости.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Нужно ли ехать на Пхукет для покупки?<span class="faq-ico">+</span></div>
+      <div class="faq-a">Нет. Многие наши клиенты совершили сделку полностью дистанционно: онлайн-показы, доверенность через нотариуса или апостиль, электронная подпись. Мы сопровождаем весь процесс удалённо и берём на себя все организационные вопросы.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Как перевести деньги за рубеж для покупки?<span class="faq-ico">+</span></div>
+      <div class="faq-a">Существует несколько рабочих схем для русскоязычных покупателей: переводы через ОАЭ, Казахстан, Грузию, криптовалюта, а также оплата в рублях через наших партнёров. Мы подберём наиболее удобный и законный способ под вашу ситуацию.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Какие расходы при покупке дополнительно к цене?<span class="faq-ico">+</span></div>
+      <div class="faq-a">Transfer fee — 2% (часто делится 50/50 с застройщиком). Stamp duty — 0.5%. Наш сервис и юридическое сопровождение включены в стоимость сделки — никаких скрытых агентских комиссий с покупателя.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Помогаете с Thai Elite Visa и переездом?<span class="faq-ico">+</span></div>
+      <div class="faq-a">Да. Мы помогаем с Thailand Elite Visa (от 900 000 THB), LTR Visa для инвесторов, регистрацией тайской компании, открытием банковского счёта (Bangkok Bank, Kasikorn), поиском международных школ и медицинской страховкой для всей семьи.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <h2>Начните зарабатывать на<br><em>недвижимости Пхукета</em> сегодня</h2>
+  <p>Бесплатная консультация · Каталог 700+ объектов · Ответ за 15 минут</p>
+  <div class="cta-pair">
+    <a href="#hero-form" class="btn-g" onclick="scrollForm()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+      Получить каталог бесплатно
+    </a>
+    <a href="https://wa.me/66996209790" class="btn-o" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.531 5.847L.057 23.882a.5.5 0 0 0 .612.612l6.033-1.474A11.951 11.951 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.964 0-3.8-.54-5.37-1.474l-.383-.228-3.975.972.992-3.902-.251-.398A9.978 9.978 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Написать в WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="flogo">Destate <span>Group Property Co., Ltd.</span></div>
+    <div class="fmeta">© 2025 Destate Group · Phuket, Thailand · Лицензированное агентство · Работаем 7 дней в неделю</div>
+  </div>
+  <div class="fright">
+    <a href="tel:+66996209790">+66 99 620 9790</a>
+    <span>📍 Phuket, Thailand</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/66996209790" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.531 5.847L.057 23.882a.5.5 0 0 0 .612.612l6.033-1.474A11.951 11.951 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.964 0-3.8-.54-5.37-1.474l-.383-.228-3.975.972.992-3.902-.251-.398A9.978 9.978 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<script>
+// SCROLL REVEAL
+const obs = new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('on');obs.unobserve(el.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// SCROLL FORM
+function scrollForm(){
+  document.getElementById('hero-form').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// FAQ
+function toggleFaq(el){
+  const item=el.parentElement;
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+// FORM SUBMIT
+function submitForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('fsub');
+  btn.textContent='✓ Заявка отправлена! Свяжемся за 15 минут';
+  btn.classList.add('sent');
+  btn.disabled=true;
+}
+
+// COUNTDOWN — endTime 3 days from now
+const endTime = new Date().getTime() + (2*24*60*60 + 14*3600 + 37*60 + 22)*1000;
+function updateCountdown(){
+  const now=new Date().getTime();
+  const diff=endTime-now;
+  if(diff<=0)return;
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m=Math.floor((diff%(1000*60*60))/(1000*60));
+  const s=Math.floor((diff%( 1000*60))/1000);
+  document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// LIVE VIEWER COUNT — social proof animation
+const viewerEl=document.querySelector('.fcount strong');
+if(viewerEl){
+  setInterval(()=>{
+    const n=Math.floor(Math.random()*8)+8;
+    viewerEl.textContent=n+' человек';
+  },7000);
+}
+</script>
+</body>
+</html>
